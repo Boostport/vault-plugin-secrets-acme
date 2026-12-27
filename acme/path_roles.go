@@ -21,6 +21,12 @@ func pathRoles(b *backend) []*framework.Path {
 		{
 			Pattern: "roles/" + framework.GenericNameRegex("role"),
 			Fields: map[string]*framework.FieldSchema{
+				// Every named path parameter must be declared, otherwise the
+				// SDK panics while generating the OpenAPI document.
+				"role": {
+					Type:     framework.TypeString,
+					Required: true,
+				},
 				"account": {
 					Type:     framework.TypeString,
 					Required: true,
